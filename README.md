@@ -39,7 +39,7 @@ Google Authenticator exports accounts in a proprietary format (`otpauth-migratio
 ### 1. Clona el repositorio / Clone the repo
 
 ```bash
-git clone https://github.com/joseqwrtt/Google_auth_extractor.git
+git clone https://github.com/flowmaticc/Google_auth_extractor.git
 cd Google_auth_extractor
 ```
 
@@ -185,7 +185,7 @@ C:\Python311\python.exe Google_auth_extractor.py
 
 ## Repositorio / Repository
 
-[https://github.com/joseqwrtt/Google_auth_extractor](https://github.com/joseqwrtt/Google_auth_extractor)
+[https://github.com/flowmaticc/Google_auth_extractor](https://github.com/flowmaticc/Google_auth_extractor)
 
 ---
 <img width="649" height="724" alt="screenshot2" src="https://github.com/user-attachments/assets/e63a4706-ab28-47d3-afc5-46f7588e0abd" />
