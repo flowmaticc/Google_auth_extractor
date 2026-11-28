@@ -3,9 +3,11 @@
 > Exporta tus cuentas TOTP de Google Authenticator a TXT, Aegis, 2FAS o CSV.  
 > Export your Google Authenticator TOTP accounts to TXT, Aegis, 2FAS or CSV.
 
-![Python](https://img.shields.io/badge/Python-3.10+-blue?logo=python)
+![Python](https://img.shields.io/badge/Python-3.9+-blue?logo=python)
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)
 ![License](https://img.shields.io/badge/license-MIT-green)
+
+🌐 **Web:** [flowmaticc.github.io/utilities/google-auth](https://flowmaticc.github.io/utilities/google-auth/)
 
 ---
 
@@ -22,70 +24,60 @@ Google Authenticator exports accounts in a proprietary format (`otpauth-migratio
 | | |
 |---|---|
 | 🔗 | Pegar URL `otpauth-migration://` directamente / Paste URL directly |
-| 🖼️ | Subir imagen o captura del QR / Upload QR image or screenshot |
-| 📷 | Escanear región de pantalla con el ratón en tiempo real / Live screen region scanner |
+| 🖼️ | Abrir o pegar (Ctrl+V) una imagen del QR / Open or paste a QR image |
+| 📷 | Escanear región de pantalla con el ratón (multi-monitor) / Screen region scanner (multi-monitor) |
 | ➕ | Acumula cuentas entre escaneos (10 por QR) / Accumulates accounts across scans |
 | 🔁 | Deduplicación automática / Auto-deduplication |
 | 📋 | Copiar Emisor, Nombre o Clave individualmente / Copy Issuer, Name or Secret individually |
+| 🔢 | TOTP y HOTP, SHA1/SHA256/SHA512, 6 u 8 dígitos / TOTP & HOTP, 6 or 8 digits |
 | 🌐 | Interfaz en Español e Inglés / Spanish and English UI |
-| 🗑️ | Borrar lista para empezar de cero / Clear list to start over |
 | 💾 | Exportar a 4 formatos / Export to 4 formats: TXT, Aegis, 2FAS, CSV |
 | 🔒 | 100% local — ningún dato sale del equipo / No data leaves your device |
 
 ---
 
-## Instalación / Installation
+## Instalación y uso / Install & run
 
-### 1. Clona el repositorio / Clone the repo
+### 1. Descarga / Download
+
+[**Descargar ZIP**](https://github.com/flowmaticc/Google_auth_extractor/archive/refs/heads/main.zip) y descomprímelo, o clona el repositorio:
 
 ```bash
 git clone https://github.com/flowmaticc/Google_auth_extractor.git
-cd Google_auth_extractor
 ```
 
-### 2. Instala Python
+### 2. Python
 
-Descarga e instala Python desde [https://python.org](https://python.org) (versión 3.10 o superior).
+Necesitas **Python 3.9 o superior** / You need **Python 3.9+**:
 
-> ⚠️ **Windows**: durante la instalación marca la opción **"Add Python to PATH"**.
+| Sistema | Cómo instalarlo |
+|---|---|
+| **Windows** | [python.org](https://www.python.org/downloads/) — marca **"Add Python to PATH"** |
+| **macOS** | [python.org](https://www.python.org/downloads/macos/) (ya incluye Tkinter) |
+| **Ubuntu / Debian** | `sudo apt install python3 python3-venv python3-tk` |
+| **Fedora** | `sudo dnf install python3 python3-tkinter` |
+| **Arch** | `sudo pacman -S python tk` |
 
-### 3. Instala las dependencias
+### 3. Arranca / Run
 
-Abre una terminal en la carpeta del proyecto y ejecuta:
+| Sistema | Qué abrir |
+|---|---|
+| **Windows** | Doble clic en **`ejecutar.bat`** |
+| **macOS** | Doble clic en **`ejecutar.command`** (la primera vez: clic derecho → Abrir) |
+| **Linux** | `./ejecutar.sh` (o `bash ejecutar.sh`) |
 
-```bash
-pip install customtkinter pillow pyzbar opencv-python mss
-```
+La primera vez el lanzador crea una carpeta `.venv` dentro del proyecto e instala todo lo necesario (~1 minuto). Las siguientes veces arranca al momento. No toca el Python de tu sistema.
 
-> **Linux / macOS** — también necesitas la librería nativa de zbar:
-> ```bash
-> # Ubuntu / Debian
-> sudo apt install libzbar0
->
-> # macOS
-> brew install zbar
-> ```
+The first time, the launcher creates a `.venv` folder inside the project and installs everything (~1 minute). After that it starts instantly. Your system Python is left untouched.
 
----
-
-## Uso / Usage
-
-### Ejecutar / Run
+<details>
+<summary>Ejecución manual / Manual run</summary>
 
 ```bash
+python -m pip install -r requirements.txt
 python Google_auth_extractor.py
 ```
-
-> **Windows con varias versiones de Python** — si tienes más de una versión instalada, usa la ruta completa para asegurarte:
-> ```bash
-> C:\Python311\python.exe Google_auth_extractor.py
-> ```
-> O crea un archivo `ejecutar.bat` en la misma carpeta con este contenido:
-> ```bat
-> python "%~dp0Google_auth_extractor.py"
-> pause
-> ```
-> Y haz doble clic en él para arrancar.
+</details>
 
 ---
 
@@ -103,91 +95,76 @@ python Google_auth_extractor.py
 #### 🔗 Modo URL
 1. Escanea el QR con **Google Lens** o cualquier lector de QR
 2. Copia la URL completa que empieza por `otpauth-migration://offline?data=...`
-3. Pégala en la pestaña **Pegar URL**
-4. Pulsa **Extraer cuentas**
+3. Pégala en la pestaña **Pegar URL** y pulsa **Extraer cuentas**
 
 #### 🖼️ Modo imagen
-1. Haz una captura de pantalla del QR en tu ordenador
-2. Ve a la pestaña **Imagen QR**
-3. Pulsa **Seleccionar imagen** y elige el archivo
-4. Pulsa **Leer QR y extraer**
+1. Haz una foto o captura del QR
+2. En la pestaña **Imagen QR**, pulsa **Seleccionar imagen…** o copia la imagen y pulsa **Pegar imagen**
+3. Las cuentas se extraen automáticamente (si la imagen tiene varios QR, se leen todos)
 
 #### 📷 Modo escaneo de pantalla
-1. Muestra el QR en pantalla (desde el móvil, captura, etc.)
-2. Ve a la pestaña **Escanear pantalla**
-3. Pulsa **Seleccionar región de pantalla**
-4. La ventana se minimiza automáticamente
-5. Dibuja un rectángulo alrededor del QR con el ratón
-6. Al soltar, las cuentas se extraen automáticamente
+1. Muestra el QR en pantalla
+2. Pestaña **Escanear pantalla** → **Seleccionar región de pantalla**
+3. La ventana se oculta: dibuja un rectángulo alrededor del QR con el ratón
+4. Al soltar, las cuentas se extraen automáticamente
 
 > 💡 Si tienes **más de 10 cuentas**, repite el proceso con cada QR. Las cuentas se acumulan en el listado y las duplicadas se ignoran automáticamente.
 
 ### Paso 3 — Exportar
 
-Una vez con todas las cuentas en el listado, pulsa el botón del formato que necesites:
-
 | Botón | Archivo | Compatible con |
 |---|---|---|
-| **TXT** | `.txt` | TXT → Importar → Desde archivo |
+| **TXT** | `.txt` | Ente Auth y cualquier app que importe enlaces `otpauth://` |
 | **Aegis** | `.json` | Aegis Authenticator (Android) |
 | **2FAS** | `.2fas` | 2FAS (Android / iOS) |
-| **CSV** | `.csv` | Bitwarden, 1Password, Raivo y otros |
+| **CSV** | `.csv` | Bitwarden, 1Password y otros |
+
+> ⚠️ Los archivos exportados contienen tus claves **sin cifrar**. Bórralos después de importarlos.
 
 ---
 
 ## Dependencias / Dependencies
 
+Se instalan solas con el lanzador (`requirements.txt`):
+
 | Paquete | Para qué / Purpose |
 |---|---|
 | `customtkinter` | Interfaz gráfica / UI |
-| `pillow` | Lectura de imágenes y captura / Images and screen capture |
-| `pyzbar` | Decodificación de QR (principal) / QR decoding (primary) |
-| `opencv-python` | Decodificación de QR (alternativa) / QR decoding (fallback) |
-| `mss` | Captura multi-monitor / Multi-monitor capture (opcional) |
+| `pillow` | Imágenes, portapapeles y captura / Images, clipboard, capture |
+| `opencv-python-headless` | Lectura de QR, sin librerías nativas extra / QR decoding, no native libs |
+| `mss` | Captura de pantalla multi-monitor / Multi-monitor capture |
+
+`pyzbar` ya no hace falta. Si lo tienes instalado se usa como lector alternativo; si le faltan sus librerías nativas, se ignora sin romper el programa.
 
 ---
 
 ## Solución de problemas / Troubleshooting
 
-**El escáner de pantalla no funciona / Screen scanner doesn't work**
-```bash
-pip install pillow pyzbar opencv-python mss
-# Linux/Mac también:
-sudo apt install libzbar0   # Ubuntu
-brew install zbar           # macOS
-```
+**El lanzador dice que faltan dependencias / Launcher says dependencies are missing**  
+Borra la carpeta `.venv` y vuelve a abrir el lanzador.
 
-**Tengo varias versiones de Python en Windows / Multiple Python versions on Windows**
+**macOS: la captura de pantalla sale en negro o falla**  
+Ajustes del Sistema → Privacidad y seguridad → **Grabación de pantalla** → activa Terminal.
 
-Instala las dependencias especificando el Python exacto:
-```bash
-C:\Python311\python.exe -m pip install customtkinter pillow pyzbar opencv-python mss
-```
+**Linux con Wayland: no se puede escanear la pantalla**  
+Wayland no permite capturar la pantalla a las apps. Haz una captura con la herramienta del sistema y usa **Imagen QR → Pegar imagen** o **Seleccionar imagen…**.
 
-Y ejecuta siempre con esa misma ruta:
-```bash
-C:\Python311\python.exe Google_auth_extractor.py
-```
+**No detecta el QR**  
+Que el QR se vea entero y nítido; si es muy pequeño, amplíalo antes de capturarlo. Como alternativa, usa el modo URL.
 
-**Error al importar pyzbar en Windows**
-
-`pyzbar` requiere librerías nativas. Si falla, `opencv-python` se usa automáticamente como alternativa — no necesitas hacer nada más.
+**macOS: «no se puede abrir porque es de un desarrollador no identificado»**  
+Clic derecho en `ejecutar.command` → **Abrir**. Si dice que no tiene permisos: `chmod +x ejecutar.command ejecutar.sh`.
 
 ---
 
 ## Seguridad / Security
 
-- El código no hace ninguna conexión de red / No network connections
+- El código no hace ninguna conexión de red / No network connections (solo el lanzador, para instalar dependencias desde PyPI la primera vez)
 - Las claves TOTP nunca salen de tu equipo / TOTP secrets never leave your device
-- Puedes auditar el código fuente completo aquí / Full source code available here
+- Puedes auditar el código fuente completo / Full source code available
 
 ---
 
-## Repositorio / Repository
-
-[https://github.com/flowmaticc/Google_auth_extractor](https://github.com/flowmaticc/Google_auth_extractor)
-
----
 <img width="649" height="724" alt="screenshot2" src="https://github.com/user-attachments/assets/e63a4706-ab28-47d3-afc5-46f7588e0abd" />
 
 <img width="641" height="716" alt="screenshot3" src="https://github.com/user-attachments/assets/de41a90e-1467-419a-92b6-a1d0875ce1c9" />
